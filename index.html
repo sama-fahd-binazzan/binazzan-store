@@ -26,12 +26,20 @@
     <div class="brand">بن عزان التجارية — إلكترونيات</div>
     <div class="controls">
       <input id="search" type="search" placeholder="ابحث عن منتج..." />
-      <select id="category">
-        <option value="all">كل الأقسام</option>
-        <option value="هواتف">هواتف</option>
-        <option value="لابتوبات">لابتوبات</option>
-        <option value="إكسسوارات">إكسسوارات</option>
-      </select>
+      <div id="mainCats">
+        <button data-cat="all">كل الأقسام</button>
+        <button data-cat="fridges">ثلاجات </button>
+        <button data-cat="washers">غسالات </button>
+        <button data-cat="tvs">تلفزيونات</button>
+        <button data-cat="microwaves">مايكرويف</button>
+        <button data-cat="ovens">افران كهربائية</button>
+        <button data-cat="hairdryers">استشوارات</button>
+        <button data-cat="lasers">ليزر</button>
+        <button data-cat="هواتف">هواتف</button>
+        <button data-cat="لابتوبات">لابتوبات</button>
+        <button data-cat="إكسسوارات">إكسسوارات</button>
+      </div>
+      <div id="subCats"></div>
     </div>
   </header>
 
@@ -47,20 +55,25 @@
   </div>
 
   <script>
-    const WHATSAPP_NUMBER = "967700000000";
+    const WHATSAPP_NUMBER = "967777946333";
     const CURRENCY = "ر.ي";
     const products = [
       { id: 1, name: "هاتف ذكي 256GB", cat: "هواتف", price: 185000, specs: "رام 8GB - شاشة AMOLED" },
       { id: 2, name: "لابتوب أعمال 15.6", cat: "لابتوبات", price: 420000, specs: "SSD 512GB - رام 16GB" },
-      { id: 3, name: "شاحن سريع 65W", cat: "إكسسوارات", price: 18000, specs: "USB-C PD - ضمان سنة" },
+      { id: 3, name: "شاحن سريع 65W", cat: "إكسسوارات", price: 18000, specs: "USB-C PD -" ضمان سنة" },
       { id: 4, name: "سماعة لاسلكية", cat: "إكسسوارات", price: 24000, specs: "عزل ضوضاء - بطارية 24 ساعة" }
+      { id: 5, name: "ثلاجة بابين ستانلس", cat: "fridges",type:"بابين", price: 24000, specs: "تبريد سريع" }
+      { id: 6, name: "ثلاجة سايد باي سايد", cat: "fridges",type:"سايد باي سايد", price: 24000, specs: "بابان متقابلان" }
+      { id: 7, name: "غسالة حوضين", cat: "washers",type:"حوضين", price: 24000, specs: "غسيل و تنشيف" }
+      { id: 8, name: "غسالة اتوماتيك علوي ", cat: "washers",type:"اتوماتيك علوي", price: 24000, specs: "برامج متعددة" }      
     ];
     let cart = JSON.parse(localStorage.getItem("binazzan_cart") || "{}");
-
+    let selectedCat = "all";
+    let selectedType = "الكل";
     function render() {
       const q = document.getElementById("search").value.trim().toLowerCase();
-      const cat = document.getElementById("category").value;
-      const list = products.filter(p => (cat === "all" || p.cat === cat) && (p.name.toLowerCase().includes(q) || p.specs.toLowerCase().includes(q)));
+      const cat=selectedCat;
+      const list = products.filter(p => (cat === "all" || p.cat === cat) && (selectedType === "الكل" || !p.type || p.type === selectedType) && (p.name.toLowerCase().includes(q) || (p.specs || "").toLowerCase().includes(q)));
       document.getElementById("products").innerHTML = list.map(p => `
         <div class="card">
           <div>
@@ -91,7 +104,46 @@
       }
       document.getElementById("cartSummary").textContent = `السلة: ${count} منتج | الإجمالي: ${total.toLocaleString()} ${CURRENCY}`;
     }
+  const SUB_TYPES = {
+  fridges: ["الكل", "بابين", "سايد باي سايد", "ميني"] ,
+  washers: ["الكل", "حوضين", "أوتوماتيك علوي", "أوتوماتيك أمامي"] ,
+  tvs: ["الكل", "سمارت", "عادي"] ,
+  microwaves: ["الكل", "رقمي", "ميكانيكي"] ,
+  ovens: ["الكل", "كهربائي", "بلت إن"]
+};
+const subCatsEl = document.getElementById("subCats");
 
+function renderSubCats() {
+  const list = SUB_TYPES[selectedCat];
+  if (!list || selectedCat === "all") {
+    if (subCatsEl) {
+      subCatsEl.style.display = "none";
+      subCatsEl.innerHTML = "";
+    }
+    return;
+  }
+  subCatsEl.style.display = "flex";
+  subCatsEl.innerHTML = list
+    .map((t) => `<button type="button" onclick="pickType('${t}')">${t}</button>`)
+    .join("");
+}
+
+function pickType(t) {
+  selectedType = t;
+  render();
+}
+
+document.querySelectorAll("#mainCats button").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    selectedCat = btn.dataset.cat;
+    selectedType = "الكل";
+    renderSubCats();
+    render();
+  });
+});
+
+renderSubCats();
+render();
     document.getElementById("clearCart").onclick = () => {
       cart = {};
       localStorage.removeItem("binazzan_cart");
@@ -111,7 +163,7 @@
     };
 
     document.getElementById("search").oninput = render;
-    document.getElementById("category").onchange = render;
+  
     render();
   </script>
 </body>
