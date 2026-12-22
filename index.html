@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بن عزان التجارية - للإلكترونيات</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #22c55e; --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding: 14px 18px; background: #020617; position: sticky; top: 0; z-index: 10; }
+    .brand { font-size: 1.15rem; font-weight: bold; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    input, select, button { padding: 8px 12px; border-radius: 8px; border: 1px solid #334155; background: var(--card); color: var(--text); }
+    button { cursor: pointer; background: var(--accent); color: #052e16; font-weight: bold; border: none; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; padding: 18px; }
+    .card { background: var(--card); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .cat { font-size: 0.8rem; color: var(--muted); }
+    .price { font-weight: bold; color: #4ade80; }
+    .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #020617; border-top: 1px solid #334155; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .spacer { height: 74px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">بن عزان التجارية — إلكترونيات</div>
+    <div class="controls">
+      <input id="search" type="search" placeholder="ابحث عن منتج..." />
+      <select id="category">
+        <option value="all">كل الأقسام</option>
+        <option value="هواتف">هواتف</option>
+        <option value="لابتوبات">لابتوبات</option>
+        <option value="إكسسوارات">إكسسوارات</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="grid" id="products"></main>
+  <div class="spacer"></div>
+
+  <div class="cart-bar">
+    <div id="cartSummary">السلة: 0 منتج | الإجمالي: 0</div>
+    <div>
+      <button id="clearCart" style="background:#334155;color:#fff;margin-left:6px;">تفريغ</button>
+      <button id="checkoutBtn">إتمام الطلب عبر واتساب</button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "967700000000";
+    const CURRENCY = "ر.ي";
+    const products = [
+      { id: 1, name: "هاتف ذكي 256GB", cat: "هواتف", price: 185000, specs: "رام 8GB - شاشة AMOLED" },
+      { id: 2, name: "لابتوب أعمال 15.6", cat: "لابتوبات", price: 420000, specs: "SSD 512GB - رام 16GB" },
+      { id: 3, name: "شاحن سريع 65W", cat: "إكسسوارات", price: 18000, specs: "USB-C PD - ضمان سنة" },
+      { id: 4, name: "سماعة لاسلكية", cat: "إكسسوارات", price: 24000, specs: "عزل ضوضاء - بطارية 24 ساعة" }
+    ];
+    let cart = JSON.parse(localStorage.getItem("binazzan_cart") || "{}");
+
+    function render() {
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const cat = document.getElementById("category").value;
+      const list = products.filter(p => (cat === "all" || p.cat === cat) && (p.name.toLowerCase().includes(q) || p.specs.toLowerCase().includes(q)));
+      document.getElementById("products").innerHTML = list.map(p => `
+        <div class="card">
+          <div>
+            <div class="cat">${p.cat}</div>
+            <h3>${p.name}</h3>
+            <div class="cat">${p.specs}</div>
+          </div>
+          <div>
+            <div class="price">${p.price.toLocaleString()} ${CURRENCY}</div>
+            <button style="width:100%;margin-top:8px;" onclick="addToCart(${p.id})">أضف للسلة</button>
+          </div>
+        </div>
+      `).join("") || "<p>لا توجد منتجات مطابقة.</p>";
+      renderCart();
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      localStorage.setItem("binazzan_cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function renderCart() {
+      let count = 0, total = 0;
+      for (const [id, qty] of Object.entries(cart)) {
+        const p = products.find(x => x.id === Number(id));
+        if (p) { count += qty; total += p.price * qty; }
+      }
+      document.getElementById("cartSummary").textContent = `السلة: ${count} منتج | الإجمالي: ${total.toLocaleString()} ${CURRENCY}`;
+    }
+
+    document.getElementById("clearCart").onclick = () => {
+      cart = {};
+      localStorage.removeItem("binazzan_cart");
+      renderCart();
+    };
+
+    document.getElementById("checkoutBtn").onclick = () => {
+      const lines = [];
+      let total = 0;
+      for (const [id, qty] of Object.entries(cart)) {
+        const p = products.find(x => x.id === Number(id));
+        if (p) { lines.push(`- ${p.name} × ${qty} = ${(p.price * qty).toLocaleString()} ${CURRENCY}`); total += p.price * qty; }
+      }
+      if (!lines.length) return alert("السلة فارغة.");
+      const msg = `طلب جديد من متجر بن عزان التجارية:\n${lines.join("\n")}\nالإجمالي: ${total.toLocaleString()} ${CURRENCY}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    };
+
+    document.getElementById("search").oninput = render;
+    document.getElementById("category").onchange = render;
+    render();
+  </script>
+</body>
+</html>
