@@ -76,6 +76,14 @@
       justify-content: space-between;
       gap: 8px;
     }
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      display: block;
+    }
     .cat {
       font-size: 12px;
       color: #6b7280;
@@ -126,24 +134,24 @@
 
   <script>
     const CURRENCY = "ر.ي";
-    const WHATSAPP_NUMBER = "967777946333";
+    const WHATSAPP_NUMBER = "967700000000";
 
     const products = [
-      { id: 1, name: "ثلاجة بابين", cat: "fridges", type: "بابين", specs: "سعة كبيرة", price: 250000 },
-      { id: 2, name: "غسالة حوضين", cat: "washers", type: "حوضين", specs: "10 كجم", price: 120000 },
-      { id: 3, name: "شاشة سمارت", cat: "tvs", type: "سمارت", specs: "4K", price: 190000 },
-      { id: 4, name: "مايكرويف رقمي", cat: "microwaves", type: "رقمي", specs: "25 لتر", price: 65000 },
-      { id: 5, name: "فرن كهربائي", cat: "ovens", type: "كهربائي", specs: "حراري", price: 85000 },
-      { id: 6, name: "استشوار احترافي", cat: "hairdryers", type: "الكل", specs: "قوة عالية", price: 25000 },
-      { id: 7, name: "جهاز ليزر منزلي", cat: "lasers", type: "الكل", specs: "جلسات متعددة", price: 140000 },
-      { id: 8, name: "هاتف ذكي", cat: "phones", type: "الكل", specs: "128GB", price: 180000 },
-      { id: 9, name: "سماعة وإكسسوارات", cat: "accessories", type: "الكل", specs: "أصلي", price: 15000 },
-      { id: 10, name: "ثلاجة سايد باي سايد", cat: "fridges", type: "سايد باي سايد", specs: "سعة كبيرة", price: 320000 },
-      { id: 11, name: "ثلاجة ميني", cat: "fridges", type: "ميني", specs: "صغيرة", price: 95000 },
-      { id: 12, name: "شاشة عادية", cat: "tvs", type: "عادي", specs: "FHD", price: 130000 },
-      { id: 13, name: "مايكرويف ميكانيكي", cat: "microwaves", type: "ميكانيكي", specs: "تحكم يدوي", price: 55000 },
-      { id: 14, name: "غسالة أوتوماتيك علوي", cat: "washers", type: "أوتوماتيك علوي", specs: "12 كجم", price: 185000 },
-      { id: 15, name: "غسالة أوتوماتيك أمامي", cat: "washers", type: "أوتوماتيك أمامي", specs: "9 كجم", price: 220000 }
+      { id: 1, name: "ثلاجة بابين", cat: "fridges", type: "بابين", specs: "سعة كبيرة", price: 250000, img: "images/fridge-2door.jpg" },
+      { id: 2, name: "غسالة حوضين", cat: "washers", type: "حوضين", specs: "10 كجم", price: 120000, img: "images/washer-twin.jpg" },
+      { id: 3, name: "شاشة سمارت", cat: "tvs", type: "سمارت", specs: "4K", price: 190000, img: "images/tv-smart.jpg" },
+      { id: 4, name: "مايكرويف رقمي", cat: "microwaves", type: "رقمي", specs: "25 لتر", price: 65000, img: "images/microwave-digital.jpg" },
+      { id: 5, name: "فرن كهربائي", cat: "ovens", type: "كهربائي", specs: "حراري", price: 85000, img: "images/oven-electric.jpg" },
+      { id: 6, name: "استشوار احترافي", cat: "hairdryers", type: "الكل", specs: "قوة عالية", price: 25000, img: "images/hairdryer.jpg" },
+      { id: 7, name: "جهاز ليزر منزلي", cat: "lasers", type: "الكل", specs: "جلسات متعددة", price: 140000, img: "images/laser.jpg" },
+      { id: 8, name: "هاتف ذكي", cat: "phones", type: "الكل", specs: "128GB", price: 180000, img: "images/phone.jpg" },
+      { id: 9, name: "سماعة وإكسسوارات", cat: "accessories", type: "الكل", specs: "أصلي", price: 15000, img: "images/accessories.jpg" },
+      { id: 10, name: "ثلاجة سايد باي سايد", cat: "fridges", type: "سايد باي سايد", specs: "سعة كبيرة", price: 320000, img: "images/fridge-sbs.jpg" },
+      { id: 11, name: "ثلاجة ميني", cat: "fridges", type: "ميني", specs: "صغيرة", price: 95000, img: "images/fridge-mini.jpg" },
+      { id: 12, name: "شاشة عادية", cat: "tvs", type: "عادي", specs: "FHD", price: 130000, img: "images/tv-normal.jpg" },
+      { id: 13, name: "مايكرويف ميكانيكي", cat: "microwaves", type: "ميكانيكي", specs: "تحكم يدوي", price: 55000, img: "images/microwave-manual.jpg" },
+      { id: 14, name: "غسالة أوتوماتيك علوي", cat: "washers", type: "أوتوماتيك علوي", specs: "12 كجم", price: 185000, img: "images/washer-top.jpg" },
+      { id: 15, name: "غسالة أوتوماتيك أمامي", cat: "washers", type: "أوتوماتيك أمامي", specs: "9 كجم", price: 220000, img: "images/washer-front.jpg" }
     ];
 
     const SUB_TYPES = {
@@ -186,6 +194,7 @@
             (p) => `
           <div class="card">
             <div>
+              ${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'" />` : ""}
               <div class="cat">${p.cat}</div>
               <h3>${p.name}</h3>
               <div class="cat">${p.specs || ""}</div>
