@@ -3,91 +3,215 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بن عزان التجارية - للإلكترونيات</title>
+  <title>متجر بن عزان</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --accent: #22c55e; --text: #f8fafc; --muted: #94a3b8; }
-    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    header { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding: 14px 18px; background: #020617; position: sticky; top: 0; z-index: 10; }
-    .brand { font-size: 1.15rem; font-weight: bold; }
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
-    input, select, button { padding: 8px 12px; border-radius: 8px; border: 1px solid #334155; background: var(--card); color: var(--text); }
-    button { cursor: pointer; background: var(--accent); color: #052e16; font-weight: bold; border: none; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; padding: 18px; }
-    .card { background: var(--card); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-    .cat { font-size: 0.8rem; color: var(--muted); }
-    .price { font-weight: bold; color: #4ade80; }
-    .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #020617; border-top: 1px solid #334155; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .spacer { height: 74px; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f4f6f8;
+      color: #1f2937;
+      padding: 16px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    button, input {
+      font-family: inherit;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+    button {
+      background: #0f766e;
+      color: #fff;
+      border-color: #0f766e;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #fff;
+      color: #111827;
+      border-color: #cbd5e1;
+    }
+    input#search {
+      flex: 1;
+      min-width: 220px;
+      background: #fff;
+    }
+    #catsBox {
+      display: none;
+      background: #fff;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    #mainCats, #subCats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    #mainCats button, #subCats button {
+      background: #eef2f7;
+      color: #111827;
+      border-color: #cbd5e1;
+    }
+    #products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cat {
+      font-size: 12px;
+      color: #6b7280;
+    }
+    .price {
+      font-weight: 700;
+      color: #0f766e;
+    }
+    .cart-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">بن عزان التجارية — إلكترونيات</div>
-    <div class="controls">
-      <input id="search" type="search" placeholder="ابحث عن منتج..." />
-      <div id="mainCats">
-        <button data-cat="all">كل الأقسام</button>
-        <button data-cat="fridges">ثلاجات </button>
-        <button data-cat="washers">غسالات </button>
-        <button data-cat="tvs">تلفزيونات</button>
-        <button data-cat="microwaves">مايكرويف</button>
-        <button data-cat="ovens">افران كهربائية</button>
-        <button data-cat="hairdryers">استشوارات</button>
-        <button data-cat="lasers">ليزر</button>
-        <button data-cat="هواتف">هواتف</button>
-        <button data-cat="لابتوبات">لابتوبات</button>
-        <button data-cat="إكسسوارات">إكسسوارات</button>
-      </div>
-      <div id="subCats"></div>
+  <div class="toolbar">
+    <button type="button" id="openCatsBtn">الأقسام</button>
+    <input type="search" id="search" placeholder="ابحث عن منتج..." />
+  </div>
+
+  <div id="catsBox">
+    <div id="mainCats">
+      <button type="button" data-cat="all">الكل</button>
+      <button type="button" data-cat="fridges">ثلاجات</button>
+      <button type="button" data-cat="washers">غسالات</button>
+      <button type="button" data-cat="tvs">تلفزيونات</button>
+      <button type="button" data-cat="microwaves">مايكرويف</button>
+      <button type="button" data-cat="ovens">أفران</button>
+      <button type="button" data-cat="hairdryers">استشوارات</button>
+      <button type="button" data-cat="lasers">ليزر</button>
+      <button type="button" data-cat="phones">هواتف</button>
+      <button type="button" data-cat="accessories">إكسسوارات</button>
     </div>
-  </header>
+  </div>
 
-  <main class="grid" id="products"></main>
-  <div class="spacer"></div>
+  <div id="subCats" style="display:none;"></div>
+  <div id="products"></div>
 
-  <div class="cart-bar">
-    <div id="cartSummary">السلة: 0 منتج | الإجمالي: 0</div>
-    <div>
-      <button id="clearCart" style="background:#334155;color:#fff;margin-left:6px;">تفريغ</button>
-      <button id="checkoutBtn">إتمام الطلب عبر واتساب</button>
+  <div class="cart-box">
+    <div id="cartSummary">السلة: 0 | الإجمالي: 0</div>
+    <div class="toolbar" style="margin-top:10px;margin-bottom:0;">
+      <button type="button" class="secondary" id="clearCart">إفراغ السلة</button>
+      <button type="button" id="checkoutBtn">إتمام الطلب عبر واتساب</button>
     </div>
   </div>
 
   <script>
-    const WHATSAPP_NUMBER = "967777946333";
     const CURRENCY = "ر.ي";
+    const WHATSAPP_NUMBER = "967700000000";
+
     const products = [
-      { id: 1, name: "هاتف ذكي 256GB", cat: "هواتف", price: 185000, specs: "رام 8GB - شاشة AMOLED" },
-      { id: 2, name: "لابتوب أعمال 15.6", cat: "لابتوبات", price: 420000, specs: "SSD 512GB - رام 16GB" },
-      { id: 3, name: "شاحن سريع 65W", cat: "إكسسوارات", price: 18000, specs: "USB-C PD -" ضمان سنة" },
-      { id: 4, name: "سماعة لاسلكية", cat: "إكسسوارات", price: 24000, specs: "عزل ضوضاء - بطارية 24 ساعة" }
-      { id: 5, name: "ثلاجة بابين ستانلس", cat: "fridges",type:"بابين", price: 24000, specs: "تبريد سريع" }
-      { id: 6, name: "ثلاجة سايد باي سايد", cat: "fridges",type:"سايد باي سايد", price: 24000, specs: "بابان متقابلان" }
-      { id: 7, name: "غسالة حوضين", cat: "washers",type:"حوضين", price: 24000, specs: "غسيل و تنشيف" }
-      { id: 8, name: "غسالة اتوماتيك علوي ", cat: "washers",type:"اتوماتيك علوي", price: 24000, specs: "برامج متعددة" }      
+      { id: 1, name: "ثلاجة بابين", cat: "fridges", type: "بابين", specs: "سعة كبيرة", price: 250000 },
+      { id: 2, name: "غسالة حوضين", cat: "washers", type: "حوضين", specs: "10 كجم", price: 120000 },
+      { id: 3, name: "شاشة سمارت", cat: "tvs", type: "سمارت", specs: "4K", price: 190000 },
+      { id: 4, name: "مايكرويف رقمي", cat: "microwaves", type: "رقمي", specs: "25 لتر", price: 65000 },
+      { id: 5, name: "فرن كهربائي", cat: "ovens", type: "كهربائي", specs: "حراري", price: 85000 },
+      { id: 6, name: "استشوار احترافي", cat: "hairdryers", type: "الكل", specs: "قوة عالية", price: 25000 },
+      { id: 7, name: "جهاز ليزر منزلي", cat: "lasers", type: "الكل", specs: "جلسات متعددة", price: 140000 },
+      { id: 8, name: "هاتف ذكي", cat: "phones", type: "الكل", specs: "128GB", price: 180000 },
+      { id: 9, name: "سماعة وإكسسوارات", cat: "accessories", type: "الكل", specs: "أصلي", price: 15000 }
     ];
-    let cart = JSON.parse(localStorage.getItem("binazzan_cart") || "{}");
+
+    const SUB_TYPES = {
+      fridges: ["الكل", "بابين", "سايد باي سايد", "ميني"],
+      washers: ["الكل", "حوضين", "أوتوماتيك علوي", "أوتوماتيك أمامي"],
+      tvs: ["الكل", "سمارت", "عادي"],
+      microwaves: ["الكل", "رقمي", "ميكانيكي"],
+      ovens: ["الكل", "كهربائي", "بلت إن"],
+      hairdryers: ["الكل"],
+      lasers: ["الكل"],
+      phones: ["الكل"],
+      accessories: ["الكل"]
+    };
+
     let selectedCat = "all";
     let selectedType = "الكل";
+    let cart = JSON.parse(localStorage.getItem("binazzan_cart") || "{}");
+
+    const productsEl = document.getElementById("products");
+    const subCatsEl = document.getElementById("subCats");
+    const searchEl = document.getElementById("search");
+    const catsBox = document.getElementById("catsBox");
+    const openCatsBtn = document.getElementById("openCatsBtn");
+
     function render() {
-      const q = document.getElementById("search").value.trim().toLowerCase();
-      const cat=selectedCat;
-      const list = products.filter(p => (cat === "all" || p.cat === cat) && (selectedType === "الكل" || !p.type || p.type === selectedType) && (p.name.toLowerCase().includes(q) || (p.specs || "").toLowerCase().includes(q)));
-      document.getElementById("products").innerHTML = list.map(p => `
-        <div class="card">
-          <div>
-            <div class="cat">${p.cat}</div>
-            <h3>${p.name}</h3>
-            <div class="cat">${p.specs}</div>
+      const q = (searchEl.value || "").trim().toLowerCase();
+      const filtered = products.filter((p) => {
+        const matchCat = selectedCat === "all" || p.cat === selectedCat;
+        const matchType = selectedType === "الكل" || p.type === selectedType;
+        const matchSearch =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          (p.specs || "").toLowerCase().includes(q);
+        return matchCat && matchType && matchSearch;
+      });
+
+      productsEl.innerHTML =
+        filtered
+          .map(
+            (p) => `
+          <div class="card">
+            <div>
+              <div class="cat">${p.cat}</div>
+              <h3>${p.name}</h3>
+              <div class="cat">${p.specs || ""}</div>
+            </div>
+            <div>
+              <div class="price">${p.price.toLocaleString()} ${CURRENCY}</div>
+              <button type="button" style="width:100%;margin-top:8px;" onclick="addToCart(${p.id})">أضف للسلة</button>
+            </div>
           </div>
-          <div>
-            <div class="price">${p.price.toLocaleString()} ${CURRENCY}</div>
-            <button style="width:100%;margin-top:8px;" onclick="addToCart(${p.id})">أضف للسلة</button>
-          </div>
-        </div>
-      `).join("") || "<p>لا توجد منتجات مطابقة.</p>";
+        `
+          )
+          .join("") || "<p>لا توجد منتجات مطابقة</p>";
+
       renderCart();
+    }
+
+    function renderSubCats() {
+      const list = SUB_TYPES[selectedCat];
+      if (!list || selectedCat === "all") {
+        subCatsEl.style.display = "none";
+        subCatsEl.innerHTML = "";
+        return;
+      }
+      subCatsEl.style.display = "flex";
+      subCatsEl.innerHTML = list
+        .map((t) => `<button type="button" onclick="pickType('${t}')">${t}</button>`)
+        .join("");
+    }
+
+    function pickType(t) {
+      selectedType = t;
+      render();
     }
 
     function addToCart(id) {
@@ -99,51 +223,30 @@
     function renderCart() {
       let count = 0, total = 0;
       for (const [id, qty] of Object.entries(cart)) {
-        const p = products.find(x => x.id === Number(id));
-        if (p) { count += qty; total += p.price * qty; }
+        const p = products.find((x) => x.id === Number(id));
+        if (p) {
+          count += qty;
+          total += p.price * qty;
+        }
       }
-      document.getElementById("cartSummary").textContent = `السلة: ${count} منتج | الإجمالي: ${total.toLocaleString()} ${CURRENCY}`;
+      document.getElementById("cartSummary").textContent =
+        `السلة: ${count} | الإجمالي: ${total.toLocaleString()} ${CURRENCY}`;
     }
-  const SUB_TYPES = {
-  fridges: ["الكل", "بابين", "سايد باي سايد", "ميني"] ,
-  washers: ["الكل", "حوضين", "أوتوماتيك علوي", "أوتوماتيك أمامي"] ,
-  tvs: ["الكل", "سمارت", "عادي"] ,
-  microwaves: ["الكل", "رقمي", "ميكانيكي"] ,
-  ovens: ["الكل", "كهربائي", "بلت إن"]
-};
-const subCatsEl = document.getElementById("subCats");
 
-function renderSubCats() {
-  const list = SUB_TYPES[selectedCat];
-  if (!list || selectedCat === "all") {
-    if (subCatsEl) {
-      subCatsEl.style.display = "none";
-      subCatsEl.innerHTML = "";
-    }
-    return;
-  }
-  subCatsEl.style.display = "flex";
-  subCatsEl.innerHTML = list
-    .map((t) => `<button type="button" onclick="pickType('${t}')">${t}</button>`)
-    .join("");
-}
+    openCatsBtn.addEventListener("click", () => {
+      catsBox.style.display = catsBox.style.display === "block" ? "none" : "block";
+    });
 
-function pickType(t) {
-  selectedType = t;
-  render();
-}
+    document.querySelectorAll("#mainCats button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedCat = btn.dataset.cat;
+        selectedType = "الكل";
+        renderSubCats();
+        render();
+        catsBox.style.display = "none";
+      });
+    });
 
-document.querySelectorAll("#mainCats button").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    selectedCat = btn.dataset.cat;
-    selectedType = "الكل";
-    renderSubCats();
-    render();
-  });
-});
-
-renderSubCats();
-render();
     document.getElementById("clearCart").onclick = () => {
       cart = {};
       localStorage.removeItem("binazzan_cart");
@@ -154,16 +257,19 @@ render();
       const lines = [];
       let total = 0;
       for (const [id, qty] of Object.entries(cart)) {
-        const p = products.find(x => x.id === Number(id));
-        if (p) { lines.push(`- ${p.name} × ${qty} = ${(p.price * qty).toLocaleString()} ${CURRENCY}`); total += p.price * qty; }
+        const p = products.find((x) => x.id === Number(id));
+        if (p) {
+          lines.push(`- ${p.name} × ${qty} = ${(p.price * qty).toLocaleString()} ${CURRENCY}`);
+          total += p.price * qty;
+        }
       }
       if (!lines.length) return alert("السلة فارغة.");
-      const msg = `طلب جديد من متجر بن عزان التجارية:\n${lines.join("\n")}\nالإجمالي: ${total.toLocaleString()} ${CURRENCY}`;
+      const msg = `طلب جديد من متجر بن عزان:\n${lines.join("\n")}\nالإجمالي: ${total.toLocaleString()} ${CURRENCY}`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     };
 
-    document.getElementById("search").oninput = render;
-  
+    searchEl.oninput = render;
+    renderSubCats();
     render();
   </script>
 </body>
